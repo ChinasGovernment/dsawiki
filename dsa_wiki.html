@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demon Slayer Ascension Wiki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-deep: #0a0a0f;
+  --bg-primary: #111118;
+  --bg-card: #1a1a24;
+  --bg-hover: #22222e;
+  --bg-input: #16161f;
+  --border: #2a2a3a;
+  --border-focus: #6c5ce7;
+  --text-primary: #e8e6e3;
+  --text-secondary: #9a96a6;
+  --text-muted: #5a5670;
+  --accent: #6c5ce7;
+  --accent-dim: #4a3fb5;
+  --accent-glow: rgba(108, 92, 231, 0.15);
+  --danger: #e74c3c;
+  --danger-dim: rgba(231, 76, 60, 0.15);
+  --wisteria: #8b5cf6;
+  --wisteria-dim: rgba(139, 92, 246, 0.1);
+  --gold: #d4a853;
+  --gold-dim: rgba(212, 168, 83, 0.1);
+  --success: #2ecc71;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* LAYOUT */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.sidebar-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sidebar-search {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-search input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sidebar-search input:focus { border-color: var(--border-focus); }
+.sidebar-search input::placeholder { color: var(--text-muted); }
+
+.sidebar-actions { padding: 12px 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-primary:hover { background: var(--accent-dim); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border: 1px solid transparent;
+}
+
+.btn-danger:hover { background: rgba(231, 76, 60, 0.25); }
+
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+.page-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.page-list::-webkit-scrollbar { width: 4px; }
+.page-list::-webkit-scrollbar-track { background: transparent; }
+.page-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.page-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.1s;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-item:hover { background: var(--bg-hover); }
+
+.page-item.active {
+  background: var(--accent-glow);
+  border-left-color: var(--accent);
+}
+
+.page-item-icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.page-item-info { flex: 1; min-width: 0; }
+
+.page-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.page-item-category {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.cat-character { background: var(--wisteria-dim); color: var(--wisteria); }
+.cat-location { background: var(--gold-dim); color: var(--gold); }
+.cat-lore { background: var(--accent-glow); color: var(--accent); }
+.cat-event { background: var(--danger-dim); color: var(--danger); }
+.cat-faction { background: rgba(46, 204, 113, 0.1); color: var(--success); }
+.cat-other { background: rgba(154, 150, 166, 0.1); color: var(--text-secondary); }
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.topbar-actions { display: flex; gap: 8px; }
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 48px;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* VIEW MODE */
+.page-view-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.page-view-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-view-meta span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.page-view-category {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.page-view-body {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.page-view-body h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-view-body h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 32px 0 12px;
+}
+
+.page-view-body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 24px 0 8px;
+}
+
+.page-view-body p { margin-bottom: 16px; }
+
+.page-view-body strong { color: var(--text-primary); font-weight: 600; }
+
+.page-view-body em { font-style: italic; color: var(--wisteria); }
+
+.page-view-body ul, .page-view-body ol {
+  margin: 12px 0 16px 24px;
+}
+
+.page-view-body li { margin-bottom: 6px; }
+
+.page-view-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 20px;
+  margin: 16px 0;
+  background: var(--accent-glow);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+.page-view-body code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: var(--bg-card);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--wisteria);
+}
+
+.page-view-body pre {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.page-view-body pre code {
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+}
+
+.page-view-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+.page-view-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.page-view-body th, .page-view-body td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+.page-view-body th {
+  background: var(--bg-card);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wiki-link {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.wiki-link:hover { border-bottom-color: var(--accent); }
+
+.wiki-link.broken { color: var(--danger); opacity: 0.7; }
+
+/* EDIT MODE */
+.editor-form { display: flex; flex-direction: column; gap: 20px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-input, .form-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-select:focus { border-color: var(--border-focus); }
+
+.form-input-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+  padding: 8px 0;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.form-input-title:focus { border-bottom-color: var(--accent); }
+.form-input-title::placeholder { color: var(--text-muted); }
+
+.form-row { display: flex; gap: 16px; }
+.form-row .form-group { flex: 1; }
+
+.form-textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  min-height: 400px;
+  transition: border-color 0.2s;
+  width: 100%;
+  tab-size: 2;
+}
+
+.form-textarea:focus { border-color: var(--border-focus); }
+
+.editor-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  flex-wrap: wrap;
+}
+
+.editor-toolbar + .form-textarea { border-radius: 0 0 6px 6px; }
+
+.toolbar-btn {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.toolbar-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.toolbar-sep {
+  width: 1px;
+  background: var(--border);
+  margin: 2px 4px;
+}
+
+.form-help {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+/* WELCOME / EMPTY STATE */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 48px;
+}
+
+.welcome-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.welcome h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--text-muted);
+  font-size: 14px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+/* DELETE CONFIRM */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* STATS BAR */
+.sidebar-stats {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar { width: 260px; min-width: 260px; position: fixed; left: -260px; transition: left 0.3s; z-index: 100; height: 100vh; }
+  .sidebar.open { left: 0; }
+  .content-area { padding: 24px; }
+  .page-view-title { font-size: 32px; }
+  .mobile-toggle { display: block !important; }
+}
+
+.mobile-toggle { display: none; }
+</style>
+</head>
+<body>
+
+<div class="app" id="app"></div>
+
+<script>
+const STORAGE_KEY = 'dsa_wiki_pages';
+const CATEGORIES = ['Character','Location','Lore','Event','Faction','Other'];
+const CAT_ICONS = {Character:'👤',Location:'📍',Lore:'📜',Event:'⚔️',Faction:'🏴',Other:'📄'};
+
+let pages = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentPageId = null;
+let mode = 'view'; // view, edit, create
+let searchQuery = '';
+let deleteTarget = null;
+
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(pages)); }
+
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function getPage(id) { return pages.find(p => p.id === id); }
+
+function findPageByTitle(title) {
+  const lower = title.toLowerCase();
+  return pages.find(p => p.title.toLowerCase() === lower);
+}
+
+// Markdown parser (lightweight)
+function parseMd(text) {
+  // Wiki links: [[Page Name]] or [[Page Name|Display Text]]
+  text = text.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (_, target, display) => {
+    const page = findPageByTitle(target.trim());
+    const label = (display || target).trim();
+    if (page) {
+      return `<a class="wiki-link" data-page-id="${page.id}" onclick="window._wikiNav('${page.id}')">${label}</a>`;
+    }
+    return `<a class="wiki-link broken" title="Page not found: ${target.trim()}">${label}</a>`;
+  });
+
+  let html = text;
+
+  // Code blocks
+  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+
+  // Tables
+  html = html.replace(/^(\|.+\|)\n(\|[-| :]+\|)\n((?:\|.+\|\n?)+)/gm, (match, header, sep, body) => {
+    const hCells = header.split('|').filter(c => c.trim()).map(c => `<th>${c.trim()}</th>`).join('');
+    const rows = body.trim().split('\n').map(row => {
+      const cells = row.split('|').filter(c => c.trim()).map(c => `<td>${c.trim()}</td>`).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+    return `<table><thead><tr>${hCells}</tr></thead><tbody>${rows}</tbody></table>`;
+  });
+
+  // Block elements
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+  html = html.replace(/^---$/gm, '<hr>');
+  html = html.replace(/^\- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/^(\d+)\. (.+)$/gm, '<li>$2</li>');
+  html = html.replace(/(<li>.*<\/li>\n?)+/g, m => m.includes('1.') ? `<ol>${m}</ol>` : `<ul>${m}</ul>`);
+
+  // Inline
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+
+  // Paragraphs
+  html = html.replace(/^(?!<[hupoblt]|<\/|<hr|<li|<table|<thead|<tbody|<tr|<td|<th|<pre|<code|<blockquote)(.+)$/gm, '<p>$1</p>');
+
+  // Clean up
+  html = html.replace(/<\/blockquote>\n<blockquote>/g, '<br>');
+
+  return html;
+}
+
+window._wikiNav = function(id) {
+  currentPageId = id;
+  mode = 'view';
+  render();
+};
+
+function getFilteredPages() {
+  let filtered = [...pages];
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+  }
+  filtered.sort((a, b) => a.title.localeCompare(b.title));
+  return filtered;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const filtered = getFilteredPages();
+  const current = currentPageId ? getPage(currentPageId) : null;
+
+  app.innerHTML = `
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">DSA Wiki</div>
+        <div class="sidebar-sub">Demon Slayer Ascension</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="searchInput" placeholder="Search pages..." value="${searchQuery}">
+      </div>
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="btnNew">+ New Page</button>
+      </div>
+      <div class="page-list" id="pageList">
+        ${filtered.length === 0 ? `
+          <div style="padding: 24px 20px; text-align: center; color: var(--text-muted); font-size: 13px;">
+            ${searchQuery ? 'No pages match your search.' : 'No pages yet. Create one to get started.'}
+          </div>
+        ` : filtered.map(p => `
+          <div class="page-item ${p.id === currentPageId ? 'active' : ''}" data-id="${p.id}">
+            <div class="page-item-icon">${CAT_ICONS[p.category] || '📄'}</div>
+            <div class="page-item-info">
+              <div class="page-item-title">${p.title}</div>
+              <div class="page-item-meta">${formatDate(p.updatedAt)}</div>
+            </div>
+            <span class="page-item-category cat-${p.category.toLowerCase()}">${p.category}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="sidebar-stats">
+        <span>${pages.length} page${pages.length !== 1 ? 's' : ''}</span>
+        <span>${CATEGORIES.filter(c => pages.some(p => p.category === c)).length} categories</span>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="btn btn-ghost btn-sm mobile-toggle" id="menuToggle">Menu</button>
+        <div class="topbar-title">${
+          mode === 'create' ? 'New Page' :
+          mode === 'edit' ? 'Editing: ' + (current ? current.title : '') :
+          current ? current.title : 'DSA Wiki'
+        }</div>
+        <div class="topbar-actions">
+          ${mode === 'view' && current ? `
+            <button class="btn btn-ghost btn-sm" id="btnEdit">Edit</button>
+            <button class="btn btn-danger btn-sm" id="btnDelete">Delete</button>
+          ` : ''}
+        </div>
+      </div>
+      <div class="content-area" id="contentArea">
+        ${renderContent(current)}
+      </div>
+    </div>
+    ${deleteTarget ? renderDeleteModal() : ''}
+  `;
+
+  // Event listeners
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+    document.getElementById('searchInput').focus();
+    const si = document.getElementById('searchInput');
+    si.selectionStart = si.selectionEnd = si.value.length;
+  });
+
+  document.getElementById('btnNew').addEventListener('click', () => {
+    mode = 'create';
+    currentPageId = null;
+    render();
+  });
+
+  document.querySelectorAll('.page-item').forEach(el => {
+    el.addEventListener('click', () => {
+      currentPageId = el.dataset.id;
+      mode = 'view';
+      render();
+    });
+  });
+
+  const btnEdit = document.getElementById('btnEdit');
+  if (btnEdit) btnEdit.addEventListener('click', () => { mode = 'edit'; render(); });
+
+  const btnDelete = document.getElementById('btnDelete');
+  if (btnDelete) btnDelete.addEventListener('click', () => { deleteTarget = currentPageId; render(); });
+
+  const menuToggle = document.getElementById('menuToggle');
+  if (menuToggle) menuToggle.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  // Editor events
+  bindEditorEvents();
+  bindDeleteModal();
+}
+
+function renderContent(current) {
+  if (mode === 'create' || mode === 'edit') {
+    const p = mode === 'edit' && current ? current : { title: '', category: 'Other', content: '' };
+    return `
+      <div class="editor-form">
+        <input class="form-input-title" id="edTitle" placeholder="Page title..." value="${escHtml(p.title)}">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="edCategory">
+              ${CATEGORIES.map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Content</label>
+          <div class="editor-toolbar">
+            <button class="toolbar-btn" data-action="bold" title="Bold">B</button>
+            <button class="toolbar-btn" data-action="italic" title="Italic"><em>I</em></button>
+            <button class="toolbar-btn" data-action="code" title="Inline code">&lt;/&gt;</button>
+            <div class="toolbar-sep"></div>
+            <button class="toolbar-btn" data-action="h1" title="Heading 1">H1</button>
+            <button class="toolbar-btn" data-action="h2" title="Heading 2">H2</button>
+            <button class="toolbar-btn" data-action="h3" title="Heading 3">H3</button>
+            <div class="toolbar-sep"></div>
+            <button class="toolbar-btn" data-action="ul" title="Bullet list">List</button>
+            <button class="toolbar-btn" data-action="quote" title="Blockquote">Quote</button>
+            <button class="toolbar-btn" data-action="hr" title="Horizontal rule">HR</button>
+            <button class="toolbar-btn" data-action="link" title="Wiki link">[[Link]]</button>
+            <button class="toolbar-btn" data-action="table" title="Insert table">Table</button>
+          </div>
+          <textarea class="form-textarea" id="edContent" placeholder="Write your content using Markdown...">${escHtml(p.content)}</textarea>
+          <div class="form-help">
+            Supports Markdown: **bold**, *italic*, # headings, - lists, > quotes, \`code\`, --- dividers, | tables |.<br>
+            Link to other pages with [[Page Name]] or [[Page Name|Custom Text]].
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-primary" id="btnSave">${mode === 'edit' ? 'Save Changes' : 'Create Page'}</button>
+          <button class="btn btn-ghost" id="btnCancel">Cancel</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (current && mode === 'view') {
+    return `
+      <div class="page-view-title">${escHtml(current.title)}</div>
+      <div class="page-view-meta">
+        <span class="page-view-category cat-${current.category.toLowerCase()}">${current.category}</span>
+        <span>Created ${formatDate(current.createdAt)}</span>
+        <span>Updated ${formatDate(current.updatedAt)}</span>
+      </div>
+      <div class="page-view-body">${parseMd(current.content)}</div>
+    `;
+  }
+
+  return `
+    <div class="welcome">
+      <div class="welcome-icon">🏔️</div>
+      <h2>Demon Slayer Ascension Wiki</h2>
+      <p>A wiki for your world. Create pages for characters, locations, lore, events, and factions. Link them together with [[Page Name]] syntax.</p>
+    </div>
+  `;
+}
+
+function renderDeleteModal() {
+  const p = getPage(deleteTarget);
+  if (!p) return '';
+  return `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <h3>Delete "${escHtml(p.title)}"?</h3>
+        <p>This will permanently remove this page. Any wiki links pointing to it will break.</p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm" id="btnCancelDelete">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="btnConfirmDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindEditorEvents() {
+  const btnSave = document.getElementById('btnSave');
+  const btnCancel = document.getElementById('btnCancel');
+
+  if (btnSave) {
+    btnSave.addEventListener('click', () => {
+      const title = document.getElementById('edTitle').value.trim();
+      const category = document.getElementById('edCategory').value;
+      const content = document.getElementById('edContent').value;
+
+      if (!title) { alert('Please enter a title.'); return; }
+
+      if (mode === 'create') {
+        const page = {
+          id: genId(),
+          title,
+          category,
+          content,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        };
+        pages.push(page);
+        currentPageId = page.id;
+      } else {
+        const page = getPage(currentPageId);
+        page.title = title;
+        page.category = category;
+        page.content = content;
+        page.updatedAt = Date.now();
+      }
+
+      save();
+      mode = 'view';
+      render();
+    });
+  }
+
+  if (btnCancel) {
+    btnCancel.addEventListener('click', () => {
+      mode = 'view';
+      render();
+    });
+  }
+
+  // Toolbar buttons
+  document.querySelectorAll('.toolbar-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ta = document.getElementById('edContent');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const sel = ta.value.substring(start, end);
+      const action = btn.dataset.action;
+      let insert = '';
+
+      switch(action) {
+        case 'bold': insert = `**${sel || 'bold text'}**`; break;
+        case 'italic': insert = `*${sel || 'italic text'}*`; break;
+        case 'code': insert = `\`${sel || 'code'}\``; break;
+        case 'h1': insert = `\n# ${sel || 'Heading'}\n`; break;
+        case 'h2': insert = `\n## ${sel || 'Heading'}\n`; break;
+        case 'h3': insert = `\n### ${sel || 'Heading'}\n`; break;
+        case 'ul': insert = `\n- ${sel || 'List item'}\n`; break;
+        case 'quote': insert = `\n> ${sel || 'Quote'}\n`; break;
+        case 'hr': insert = `\n---\n`; break;
+        case 'link': insert = `[[${sel || 'Page Name'}]]`; break;
+        case 'table': insert = `\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n`; break;
+      }
+
+      ta.value = ta.value.substring(0, start) + insert + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + insert.length;
+    });
+  });
+}
+
+function bindDeleteModal() {
+  const overlay = document.getElementById('modalOverlay');
+  const confirmBtn = document.getElementById('btnConfirmDelete');
+  const cancelBtn = document.getElementById('btnCancelDelete');
+
+  if (overlay) {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) { deleteTarget = null; render(); }
+    });
+  }
+
+  if (cancelBtn) cancelBtn.addEventListener('click', () => { deleteTarget = null; render(); });
+
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      pages = pages.filter(p => p.id !== deleteTarget);
+      save();
+      currentPageId = null;
+      deleteTarget = null;
+      mode = 'view';
+      render();
+    });
+  }
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
